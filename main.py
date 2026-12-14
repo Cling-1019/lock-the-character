@@ -1,21 +1,25 @@
-"""Lock the character, lock the look (<=1000 chars)."""
+"""A dense, reusable AI-video formula that locks character, look and voice."""
+
 import os
 
 LINE = (
-    "1) Reference sheet first: front/side/back, face, hair, outfit, palette, proportions; name 5 identity anchors. "
-    "2) Every shot prompt: [anchor block verbatim] + action + camera + lighting + style + negative: no new outfit, no face drift. "
-    "3) Continuity: same seed, same reference image, LoRA/adapter if available, wardrobe and props locked, match-on-action cuts. "
-    "4) Voice: one voice profile, fixed pitch/pace, dialogue timed to lip-sync, ambience/music/SFX stems separate. "
-    "5) QC: upscale, interpolate, check face/hands/props every shot, export 1080p. "
-    "Fix drift by re-anchoring to the sheet, never by redesigning mid-story."
+    "LOCK THE CHARACTER: 1) Anchor sheet first: front/3-4/profile portraits + full body, same "
+    "outfit, neutral light; reuse as reference in every generation, never re-describe from memory. "
+    "2) Fixed ID block, pasted verbatim each prompt: age, face shape, eyes, hair color/style/length, "
+    "skin, one signature mark, outfit colors. 3) Seed + reference strength locked; change only "
+    "action/camera lines between shots. 4) One action per clip, start frame = last good frame of "
+    "the previous clip. 5) Voice: same TTS voice ID, pitch/speed fixed; record a 10s reference line. "
+    "6) Negative block every time: no face morph, no outfit change, no extra fingers, no text. "
+    "7) QC each clip against the anchor at 0s/mid/end; reject drift and regenerate, never patch with filters."
 )
 
 
 def main() -> None:
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
